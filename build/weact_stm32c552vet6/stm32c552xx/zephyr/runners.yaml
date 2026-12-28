@@ -1,0 +1,26 @@
+# Available runners configured by board.cmake.
+runners:
+- stm32cubeprogrammer
+
+# Default flash runner if --runner is not given.
+flash-runner: stm32cubeprogrammer
+
+# Common runner configuration values.
+config:
+  board_dir: C:/zephyr_ide/zephyr_boards/boards/rariman/weact_stm32c552vet6
+  # Build outputs:
+  elf_file: zephyr.elf
+  hex_file: zephyr.hex
+  bin_file: zephyr.bin
+  # Host tools:
+  gdb: C:/Users/rarim/.zephyr_ide/toolchains/zephyr-sdk-1.0.1/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb.exe
+  openocd: C:/Users/rarim/.zephyr_ide/toolchains/zephyr-sdk-1.0.1/hosttools/openocd/bin/openocd.exe
+  openocd_search:
+    - C:/Users/rarim/.zephyr_ide/toolchains/zephyr-sdk-1.0.1/hosttools/openocd/share/openocd/scripts
+
+# Runner specific arguments
+args:
+  stm32cubeprogrammer:
+    - --port=USB1
+    - --start-address=0x08000000
+    - --cli=C:/Program Files/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/STM32_Programmer_CLI.exe

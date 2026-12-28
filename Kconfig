@@ -1,0 +1,12 @@
+menu "Blinky"
+
+    config BLINKY_TIMER_MS
+        int "LED toggle interval (ms)"
+        default 1000
+        range 1 60000
+        help
+        Time interval in milliseconds between LED toggles.
+
+endmenu
+
+source "Kconfig.zephyr"

@@ -1,0 +1,50 @@
+cmake:
+  application:
+    configuration-dir: 'C:/zephyr_ide/stm32c552_zephyr_blinky_timer'
+    source-dir: 'C:/zephyr_ide/stm32c552_zephyr_blinky_timer'
+  board:
+    name: 'weact_stm32c552vet6'
+    path:
+     - 'C:/zephyr_ide/zephyr_boards/boards/rariman/weact_stm32c552vet6'
+    qualifiers: 'stm32c552xx'
+    revision: ''
+  devicetree:
+    bindings-dirs:
+     - 'C:/zephyr_ide/external/zephyr/dts/bindings'
+    files:
+     - 'C:/zephyr_ide/zephyr_boards/boards/rariman/weact_stm32c552vet6/weact_stm32c552vet6.dts'
+    include-dirs:
+     - 'C:/zephyr_ide/external/modules/hal/stm32/dts'
+     - 'C:/zephyr_ide/external/zephyr/include'
+     - 'C:/zephyr_ide/external/zephyr/include/zephyr'
+     - 'C:/zephyr_ide/external/zephyr/dts/common'
+     - 'C:/zephyr_ide/external/zephyr/dts/vendor'
+     - 'C:/zephyr_ide/external/zephyr/dts/tricore'
+     - 'C:/zephyr_ide/external/zephyr/dts/rx'
+     - 'C:/zephyr_ide/external/zephyr/dts/x86'
+     - 'C:/zephyr_ide/external/zephyr/dts/xtensa'
+     - 'C:/zephyr_ide/external/zephyr/dts/sparc'
+     - 'C:/zephyr_ide/external/zephyr/dts/riscv'
+     - 'C:/zephyr_ide/external/zephyr/dts/posix'
+     - 'C:/zephyr_ide/external/zephyr/dts/arm64'
+     - 'C:/zephyr_ide/external/zephyr/dts/arm'
+     - 'C:/zephyr_ide/external/zephyr/dts/arc'
+     - 'C:/zephyr_ide/external/zephyr/dts'
+  kconfig:
+    files:
+     - 'C:/zephyr_ide/zephyr_boards/boards/rariman/weact_stm32c552vet6/weact_stm32c552vet6_defconfig'
+     - 'C:/zephyr_ide/stm32c552_zephyr_blinky_timer/prj.conf'
+     - 'C:/zephyr_ide/stm32c552_zephyr_blinky_timer/build/weact_stm32c552vet6/stm32c552xx/zephyr/misc/generated/extra_kconfig_options.conf'
+    user-files:
+     - 'C:/zephyr_ide/stm32c552_zephyr_blinky_timer/prj.conf'
+  toolchain:
+    name: 'zephyr'
+    path: 'C:/Users/rarim/.zephyr_ide/toolchains/zephyr-sdk-1.0.1'
+  zephyr:
+    version: '4.5.0'
+    zephyr-base: 'C:/zephyr_ide/external/zephyr'
+version: '0.1.0'
+west:
+  command: 'c:\zephyr_ide\.venv\Scripts\west build -b weact_stm32c552vet6/stm32c552xx c:/zephyr_ide/stm32c552_zephyr_blinky_timer -p --build-dir c:/zephyr_ide/stm32c552_zephyr_blinky_timer/build/weact_stm32c552vet6/stm32c552xx -- -DBOARD_ROOT=c:/zephyr_ide/zephyr_boards -DCONFIG_NO_OPTIMIZATIONS=y'
+  topdir: 'c:\zephyr_ide'
+  version: '1.5.0'

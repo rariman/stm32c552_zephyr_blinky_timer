@@ -1,0 +1,6 @@
+set(kconfig_env_dirs)
+list(APPEND kconfig_env_dirs ZEPHYR_CMSIS_6_MODULE_DIR=C:/zephyr_ide/external/modules/hal/cmsis_6)
+list(APPEND kconfig_env_dirs ZEPHYR_HAL_ESPRESSIF_MODULE_DIR=C:/zephyr_ide/external/modules/hal/espressif)
+list(APPEND kconfig_env_dirs ZEPHYR_HAL_STM32_MODULE_DIR=C:/zephyr_ide/external/modules/hal/stm32)
+list(APPEND kconfig_env_dirs ZEPHYR_PICOLIBC_MODULE_DIR=C:/zephyr_ide/external/modules/lib/picolibc)
+list(APPEND kconfig_env_dirs ZEPHYR_SEGGER_MODULE_DIR=C:/zephyr_ide/external/modules/debug/segger)

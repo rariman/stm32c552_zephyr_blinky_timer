@@ -1,0 +1,5 @@
+"cmsis_6":"C:/zephyr_ide/external/modules/hal/cmsis_6":"${ZEPHYR_CMSIS_6_CMAKE_DIR}"
+"hal_espressif":"C:/zephyr_ide/external/modules/hal/espressif":"C:/zephyr_ide/external/modules/hal/espressif/zephyr"
+"hal_stm32":"C:/zephyr_ide/external/modules/hal/stm32":"C:/zephyr_ide/external/modules/hal/stm32"
+"picolibc":"C:/zephyr_ide/external/modules/lib/picolibc":"C:/zephyr_ide/external/modules/lib/picolibc"
+"segger":"C:/zephyr_ide/external/modules/debug/segger":"${ZEPHYR_SEGGER_CMAKE_DIR}"

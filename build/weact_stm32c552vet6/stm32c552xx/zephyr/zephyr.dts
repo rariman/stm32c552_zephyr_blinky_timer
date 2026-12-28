@@ -1,0 +1,1371 @@
+/dts-v1/;
+
+/* node '/' defined in external\zephyr\dts\common\skeleton.dtsi:9 */
+/ {
+	#address-cells = < 0x1 >;                      /* in external\zephyr\dts\common\skeleton.dtsi:10 */
+	#size-cells = < 0x1 >;                         /* in external\zephyr\dts\common\skeleton.dtsi:11 */
+	model = "WeAct STM32C552VET6 Core Board V1.0"; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:11 */
+	compatible = "weact,stm32c552ve-core-board";   /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:12 */
+
+	/* node '/chosen' defined in external\zephyr\dts\common\skeleton.dtsi:13 */
+	chosen {
+		zephyr,crc = &crc;                /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:20 */
+		zephyr,entropy = &rng;            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:21 */
+		zephyr,flash-controller = &flash; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:22 */
+		zephyr,console = &usart1;         /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:15 */
+		zephyr,shell-uart = &usart1;      /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:16 */
+		zephyr,sram = &sram1;             /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:17 */
+		zephyr,flash = &flash0;           /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:18 */
+	};
+
+	/* node '/aliases' defined in external\zephyr\dts\common\skeleton.dtsi:15 */
+	aliases {
+		led0 = &blue_led;   /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:22 */
+		sw0 = &user_button; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:23 */
+		rtc = &rtc;         /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:24 */
+		watchdog0 = &iwdg;  /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:25 */
+	};
+
+	/* node '/soc' defined in external\zephyr\dts\arm\armv8-m.dtsi:6 */
+	soc {
+		#address-cells = < 0x1 >;     /* in external\zephyr\dts\arm\armv8-m.dtsi:7 */
+		#size-cells = < 0x1 >;        /* in external\zephyr\dts\arm\armv8-m.dtsi:8 */
+		interrupt-parent = < &nvic >; /* in external\zephyr\dts\arm\armv8-m.dtsi:10 */
+		ranges;                       /* in external\zephyr\dts\arm\armv8-m.dtsi:11 */
+		compatible = "st,stm32c552",
+		             "st,stm32c5",
+		             "simple-bus";    /* in external\zephyr\dts\arm\st\c5\stm32c552.dtsi:11 */
+
+		/* node '/soc/interrupt-controller@e000e100' defined in external\zephyr\dts\arm\armv8-m.dtsi:13 */
+		nvic: interrupt-controller@e000e100 {
+			#address-cells = < 0x1 >;            /* in external\zephyr\dts\arm\armv8-m.dtsi:14 */
+			compatible = "arm,v8m-nvic";         /* in external\zephyr\dts\arm\armv8-m.dtsi:15 */
+			reg = < 0xe000e100 0xc00 >;          /* in external\zephyr\dts\arm\armv8-m.dtsi:16 */
+			interrupt-controller;                /* in external\zephyr\dts\arm\armv8-m.dtsi:17 */
+			#interrupt-cells = < 0x2 >;          /* in external\zephyr\dts\arm\armv8-m.dtsi:18 */
+			arm,num-irq-priority-bits = < 0x4 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:853 */
+			phandle = < 0x1 >;                   /* in external\zephyr\dts\arm\armv8-m.dtsi:10 */
+		};
+
+		/* node '/soc/timer@e000e010' defined in external\zephyr\dts\arm\armv8-m.dtsi:21 */
+		systick: timer@e000e010 {
+			compatible = "arm,armv8m-systick"; /* in external\zephyr\dts\arm\armv8-m.dtsi:22 */
+			reg = < 0xe000e010 0x10 >;         /* in external\zephyr\dts\arm\armv8-m.dtsi:23 */
+		};
+
+		/* node '/soc/adc@42028000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:150 */
+		adc12_common: adc@42028000 {
+			compatible = "st,stm32n6-adc",
+			             "st,stm32-adc";                               /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:151 */
+			#address-cells = < 0x1 >;                                  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:152 */
+			#size-cells = < 0x1 >;                                     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:153 */
+			reg = < 0x42028000 0x100 >;                                /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:154 */
+			ranges;                                                    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:155 */
+			clocks = < &rcc 0x8c 0x400 >,
+			         < &rcc 0x8 0x12a00dc >;                           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:156 */
+			clock-names = "adcx",
+			              "adc_ker";                                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:158 */
+			st,adc-resolutions = < 0xc 0xa 0x8 0x6 >;                  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:159 */
+			sampling-times = < 0x3 0x5 0x8 0xd 0x19 0x30 0x8b 0x121 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:160 */
+			st,adc-sequencer = "programmable";                         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:161 */
+			st,adc-oversampler = "extended";                           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:162 */
+			st,adc-internal-regulator = "startup-hw-status";           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:163 */
+			st,adc-has-deep-powerdown;                                 /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:164 */
+			st,adc-has-channel-preselection;                           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:165 */
+			status = "disabled";                                       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:166 */
+
+			/* node '/soc/adc@42028000/adc@42028000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:168 */
+			adc1: adc@42028000 {
+				reg = < 0x42028000 0x100 >;  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:169 */
+				interrupts = < 0x20 0x0 >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:170 */
+				#io-channel-cells = < 0x1 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:171 */
+				status = "disabled";         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:172 */
+				phandle = < 0x1b >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:838 */
+			};
+
+			/* node '/soc/adc@42028000/adc@42028100' defined in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:14 */
+			adc2: adc@42028100 {
+				reg = < 0x42028100 0x100 >;  /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:15 */
+				interrupts = < 0x21 0x0 >;   /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:16 */
+				#io-channel-cells = < 0x1 >; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:17 */
+				status = "disabled";         /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:18 */
+			};
+		};
+
+		/* node '/soc/crc@40023000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:176 */
+		crc: crc@40023000 {
+			compatible = "st,stm32-crc";   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:177 */
+			reg = < 0x40023000 0x400 >;    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:178 */
+			clocks = < &rcc 0x88 0x1000 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:179 */
+			resets = < &rctl 0xc0c >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:180 */
+			status = "okay";               /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:120 */
+		};
+
+		/* node '/soc/dac@42028400' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:184 */
+		dac1: dac@42028400 {
+			compatible = "st,stm32-dac";  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:185 */
+			reg = < 0x42028400 0x400 >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:186 */
+			clocks = < &rcc 0x8c 0x800 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:187 */
+			#io-channel-cells = < 0x1 >;  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:188 */
+			status = "disabled";          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:189 */
+		};
+
+		/* node '/soc/ethernet@40028000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:192 */
+		mac: ethernet@40028000 {
+			compatible = "st,stm32-ethernet",
+			             "snps,dwmac";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:193 */
+			reg = < 0x40028000 0x1400 >;           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:194 */
+			clock-names = "mac-clk-int",
+			              "stm-eth",
+			              "mac-clk-tx",
+			              "mac-clk-rx",
+			              "mac-clk-ptp",
+			              "eth1clk-sel",
+			              "eth1clkdiv-sel",
+			              "eth1refclk-sel";        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:195 */
+			clocks = < &rcc 0x88 0x40000 >,
+			         < &rcc 0x88 0x80000 >,
+			         < &rcc 0x88 0x100000 >,
+			         < &rcc 0x88 0x200000 >,
+			         < &rcc 0xb 0x12a00e0 >,
+			         < &rcc 0x4 0x32d00e0 >,
+			         < &rcc 0x4 0x3a00e0 >,
+			         < &rcc 0x4 0x800e0 >;         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:198 */
+			resets = < &rctl 0xc13 >;              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:206 */
+			interrupts = < 0x5e 0x0 >;             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:207 */
+			snps,multicast-filter-bins = < 0x40 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:208 */
+			snps,perfect-filter-entries = < 0x4 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:209 */
+			status = "disabled";                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:210 */
+
+			/* node '/soc/ethernet@40028000/mdio' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:212 */
+			mdio: mdio {
+				compatible = "snps,dwmac-mdio"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:213 */
+				#address-cells = < 0x1 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:214 */
+				#size-cells = < 0x0 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:215 */
+				status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:216 */
+			};
+
+			/* node '/soc/ethernet@40028000/ptp-clock' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:219 */
+			ptp_clock: ptp-clock {
+				compatible = "snps,dwmac-ptp-clock"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:220 */
+			};
+		};
+
+		/* node '/soc/interrupt-controller@44022000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:224 */
+		exti: interrupt-controller@44022000 {
+			compatible = "st,stm32g0-exti",
+			             "st,stm32-exti";   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:225 */
+			interrupt-controller;           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:226 */
+			#interrupt-cells = < 0x1 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:227 */
+			#address-cells = < 0x1 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:228 */
+			reg = < 0x44022000 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:229 */
+			num-lines = < 0x28 >;           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:230 */
+			interrupts = < 0x7 0x0 >,
+			             < 0x8 0x0 >,
+			             < 0x9 0x0 >,
+			             < 0xa 0x0 >,
+			             < 0xb 0x0 >,
+			             < 0xc 0x0 >,
+			             < 0xd 0x0 >,
+			             < 0xe 0x0 >,
+			             < 0xf 0x0 >,
+			             < 0x10 0x0 >,
+			             < 0x11 0x0 >,
+			             < 0x12 0x0 >,
+			             < 0x13 0x0 >,
+			             < 0x14 0x0 >,
+			             < 0x15 0x0 >,
+			             < 0x16 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:231 */
+			interrupt-names = "line0",
+			                  "line1",
+			                  "line2",
+			                  "line3",
+			                  "line4",
+			                  "line5",
+			                  "line6",
+			                  "line7",
+			                  "line8",
+			                  "line9",
+			                  "line10",
+			                  "line11",
+			                  "line12",
+			                  "line13",
+			                  "line14",
+			                  "line15";     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:235 */
+			line-ranges = < 0x0 0x1 >,
+			              < 0x1 0x1 >,
+			              < 0x2 0x1 >,
+			              < 0x3 0x1 >,
+			              < 0x4 0x1 >,
+			              < 0x5 0x1 >,
+			              < 0x6 0x1 >,
+			              < 0x7 0x1 >,
+			              < 0x8 0x1 >,
+			              < 0x9 0x1 >,
+			              < 0xa 0x1 >,
+			              < 0xb 0x1 >,
+			              < 0xc 0x1 >,
+			              < 0xd 0x1 >,
+			              < 0xe 0x1 >,
+			              < 0xf 0x1 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:239 */
+		};
+
+		/* node '/soc/flash-controller@40022000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:245 */
+		flash: flash-controller@40022000 {
+			compatible = "st,stm32-flash-controller",
+			             "st,stm32c5-flash-controller"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:246 */
+			reg = < 0x40022000 0x400 >;                 /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:247 */
+			interrupts = < 0x5 0x0 >;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:248 */
+			#address-cells = < 0x1 >;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:250 */
+			#size-cells = < 0x1 >;                      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:251 */
+			ranges;                                     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:252 */
+
+			/* node '/soc/flash-controller@40022000/flash@8000000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:254 */
+			flash0: flash@8000000 {
+				compatible = "st,stm32-nv-flash",
+				             "soc-nv-flash";        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:255 */
+				#address-cells = < 0x1 >;           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:256 */
+				#size-cells = < 0x1 >;              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:257 */
+				write-block-size = < 0x10 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:258 */
+				erase-block-size = < 0x2000 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:259 */
+				max-erase-time = < 0x3 >;           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:261 */
+				reg = < 0x8000000 0x80000 >;        /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:53 */
+				ranges = < 0x0 0x8000000 0x80000 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:54 */
+			};
+
+			/* node '/soc/flash-controller@40022000/flash@8ffe000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:264 */
+			st_nvm_user_otp: flash@8ffe000 {
+				compatible = "st,stm32-nvm-otp"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:265 */
+				reg = < 0x8ffe000 0x1200 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:266 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:267 */
+			};
+
+			/* node '/soc/flash-controller@40022000/flash@8fff800' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:271 */
+			flash@8fff800 {
+				compatible = "st,stm32-nvm-otp"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:272 */
+				reg = < 0x8fff800 0x600 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:273 */
+
+				/* node '/soc/flash-controller@40022000/flash@8fff800/nvmem-layout' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:275 */
+				nvmem-layout {
+					compatible = "fixed-layout"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:276 */
+					#address-cells = < 0x1 >;    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:277 */
+					#size-cells = < 0x1 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:278 */
+
+					/* node '/soc/flash-controller@40022000/flash@8fff800/nvmem-layout/vrefint@10' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:280 */
+					vrefint_otp: vrefint@10 {
+						reg = < 0x10 0x2 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:281 */
+						#nvmem-cell-cells = < 0x0 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:282 */
+						read-only;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:283 */
+						phandle = < 0x1c >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:844 */
+					};
+
+					/* node '/soc/flash-controller@40022000/flash@8fff800/nvmem-layout/ts-cal1@14' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:286 */
+					ts_cal1_otp: ts-cal1@14 {
+						reg = < 0x14 0x2 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:287 */
+						#nvmem-cell-cells = < 0x0 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:288 */
+						read-only;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:289 */
+						phandle = < 0x19 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:832 */
+					};
+
+					/* node '/soc/flash-controller@40022000/flash@8fff800/nvmem-layout/ts-cal2@18' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:292 */
+					ts_cal2_otp: ts-cal2@18 {
+						reg = < 0x18 0x2 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:293 */
+						#nvmem-cell-cells = < 0x0 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:294 */
+						read-only;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:295 */
+						phandle = < 0x1a >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:832 */
+					};
+				};
+			};
+		};
+
+		/* node '/soc/i2c@40005400' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:301 */
+		i2c1: i2c@40005400 {
+			compatible = "st,stm32-i2c-v2";              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:302 */
+			#address-cells = < 0x1 >;                    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:304 */
+			#size-cells = < 0x0 >;                       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:305 */
+			reg = < 0x40005400 0x400 >;                  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:306 */
+			clocks = < &rcc 0x9c 0x200000 >;             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:307 */
+			interrupts = < 0x2c 0x0 >,
+			             < 0x2d 0x0 >;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:308 */
+			interrupt-names = "event",
+			                  "error";                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:309 */
+			pinctrl-0 = < &i2c1_scl_pb6 &i2c1_sda_pb7 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:128 */
+			pinctrl-names = "default";                   /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:129 */
+			clock-frequency = < 0x186a0 >;               /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:130 */
+			scl-gpios = < &gpiob 0x6 0x0 >;              /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:131 */
+			sda-gpios = < &gpiob 0x7 0x0 >;              /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:132 */
+			status = "disabled";                         /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:133 */
+		};
+
+		/* node '/soc/i3c@40005c00' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:313 */
+		i3c1: i3c@40005c00 {
+			compatible = "st,stm32-i3c";     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:314 */
+			reg = < 0x40005c00 0x400 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:315 */
+			interrupts = < 0x2e 0x0 >,
+			             < 0x2f 0x0 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:316 */
+			interrupt-names = "event",
+			                  "error";       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:317 */
+			#address-cells = < 0x3 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:318 */
+			#size-cells = < 0x0 >;           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:319 */
+			clocks = < &rcc 0x9c 0x800000 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:320 */
+			resets = < &rctl 0xe97 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:321 */
+			zephyr,pm-device-runtime-auto;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:322 */
+			status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:323 */
+		};
+
+		/* node '/soc/watchdog@40003000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:326 */
+		iwdg: watchdog@40003000 {
+			compatible = "st,stm32-watchdog"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:327 */
+			reg = < 0x40003000 0x400 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:328 */
+			interrupts = < 0x1f 0x0 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:329 */
+			status = "okay";                  /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:116 */
+		};
+
+		/* node '/soc/dma@40020000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:333 */
+		lpdma1: dma@40020000 {
+			compatible = "st,stm32u5-dma"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:334 */
+			#dma-cells = < 0x3 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:335 */
+			reg = < 0x40020000 0x1000 >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:336 */
+			clocks = < &rcc 0x88 0x1 >;    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:337 */
+			dma-requests = < 0x5e >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:340 */
+			status = "disabled";           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:341 */
+			interrupts = < 0x17 0x0 >,
+			             < 0x18 0x0 >,
+			             < 0x19 0x0 >,
+			             < 0x1a 0x0 >,
+			             < 0x1b 0x0 >,
+			             < 0x1c 0x0 >,
+			             < 0x1d 0x0 >,
+			             < 0x1e 0x0 >;     /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:35 */
+			dma-channels = < 0x8 >;        /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:37 */
+			phandle = < 0x8 >;             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:483 */
+		};
+
+		/* node '/soc/dma@40021000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:344 */
+		lpdma2: dma@40021000 {
+			compatible = "st,stm32u5-dma"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:345 */
+			#dma-cells = < 0x3 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:346 */
+			reg = < 0x40021000 0x1000 >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:347 */
+			clocks = < &rcc 0x88 0x2 >;    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:348 */
+			interrupts = < 0x4e 0x0 >,
+			             < 0x4f 0x0 >,
+			             < 0x50 0x0 >,
+			             < 0x51 0x0 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:349 */
+			dma-channels = < 0x4 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:350 */
+			dma-requests = < 0x5e >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:351 */
+			status = "disabled";           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:352 */
+		};
+
+		/* node '/soc/timers@44004400' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:355 */
+		lptim1: timers@44004400 {
+			compatible = "st,stm32u5-lptim",
+			             "st,stm32-lptim";   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:356 */
+			#address-cells = < 0x1 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:357 */
+			#size-cells = < 0x0 >;           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:358 */
+			reg = < 0x44004400 0x400 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:359 */
+			clocks = < &rcc 0xa8 0x800 >;    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:360 */
+			resets = < &rctl 0x100b >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:361 */
+			interrupts = < 0x39 0x0 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:362 */
+			interrupt-names = "wakeup";      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:363 */
+			status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:364 */
+		};
+
+		/* node '/soc/serial@44002400' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:367 */
+		lpuart1: serial@44002400 {
+			compatible = "st,stm32-lpuart",
+			             "st,stm32-uart";   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:368 */
+			reg = < 0x44002400 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:369 */
+			clocks = < &rcc 0xa8 0x40 >;    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:370 */
+			resets = < &rctl 0x1006 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:371 */
+			interrupts = < 0x38 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:372 */
+			status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:373 */
+		};
+
+		/* node '/soc/pin-controller@42020000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:376 */
+		pinctrl: pin-controller@42020000 {
+			compatible = "st,stm32-pinctrl"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:377 */
+			#address-cells = < 0x1 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:378 */
+			#size-cells = < 0x1 >;           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:379 */
+			reg = < 0x42020000 0x2000 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:380 */
+			ranges;                          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:381 */
+
+			/* node '/soc/pin-controller@42020000/gpio@42020000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:383 */
+			gpioa: gpio@42020000 {
+				compatible = "st,stm32-gpio"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:384 */
+				gpio-controller;              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:385 */
+				#gpio-cells = < 0x2 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:386 */
+				reg = < 0x42020000 0x400 >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:387 */
+				clocks = < &rcc 0x8c 0x1 >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:388 */
+				phandle = < 0x9 >;            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:516 */
+			};
+
+			/* node '/soc/pin-controller@42020000/gpio@42020400' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:391 */
+			gpiob: gpio@42020400 {
+				compatible = "st,stm32-gpio"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:392 */
+				gpio-controller;              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:393 */
+				#gpio-cells = < 0x2 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:394 */
+				reg = < 0x42020400 0x400 >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:395 */
+				clocks = < &rcc 0x8c 0x2 >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:396 */
+				phandle = < 0x6 >;            /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:131 */
+			};
+
+			/* node '/soc/pin-controller@42020000/gpio@42020800' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:399 */
+			gpioc: gpio@42020800 {
+				compatible = "st,stm32-gpio"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:400 */
+				gpio-controller;              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:401 */
+				#gpio-cells = < 0x2 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:402 */
+				reg = < 0x42020800 0x400 >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:403 */
+				clocks = < &rcc 0x8c 0x4 >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:404 */
+				phandle = < 0xb >;            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:531 */
+			};
+
+			/* node '/soc/pin-controller@42020000/gpio@42020c00' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:407 */
+			gpiod: gpio@42020c00 {
+				compatible = "st,stm32-gpio"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:408 */
+				gpio-controller;              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:409 */
+				#gpio-cells = < 0x2 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:410 */
+				reg = < 0x42020c00 0x400 >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:411 */
+				clocks = < &rcc 0x8c 0x8 >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:412 */
+				phandle = < 0xc >;            /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:64 */
+			};
+
+			/* node '/soc/pin-controller@42020000/gpio@42021000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:415 */
+			gpioe: gpio@42021000 {
+				compatible = "st,stm32-gpio"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:416 */
+				gpio-controller;              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:417 */
+				#gpio-cells = < 0x2 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:418 */
+				reg = < 0x42021000 0x400 >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:419 */
+				clocks = < &rcc 0x8c 0x10 >;  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:420 */
+				phandle = < 0xa >;            /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:56 */
+			};
+
+			/* node '/soc/pin-controller@42020000/gpio@42021c00' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:423 */
+			gpioh: gpio@42021c00 {
+				compatible = "st,stm32-gpio"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:424 */
+				gpio-controller;              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:425 */
+				#gpio-cells = < 0x2 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:426 */
+				reg = < 0x42021c00 0x400 >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:427 */
+				clocks = < &rcc 0x8c 0x80 >;  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:428 */
+				phandle = < 0x1d >;           /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:32 */
+			};
+
+			/* node '/soc/pin-controller@42020000/fdcan1_rx_pb8' defined in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:499 */
+			fdcan1_rx_pb8: fdcan1_rx_pb8 {
+				pinmux = < 0x309 >; /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:500 */
+				phandle = < 0x15 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:144 */
+			};
+
+			/* node '/soc/pin-controller@42020000/fdcan1_tx_pb9' defined in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:536 */
+			fdcan1_tx_pb9: fdcan1_tx_pb9 {
+				pinmux = < 0x329 >; /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:537 */
+				phandle = < 0x16 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:144 */
+			};
+
+			/* node '/soc/pin-controller@42020000/i2c1_scl_pb6' defined in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:563 */
+			i2c1_scl_pb6: i2c1_scl_pb6 {
+				pinmux = < 0x2c4 >; /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:564 */
+				bias-pull-up;       /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:565 */
+				drive-open-drain;   /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:566 */
+				phandle = < 0x4 >;  /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:128 */
+			};
+
+			/* node '/soc/pin-controller@42020000/i2c1_sda_pb7' defined in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:600 */
+			i2c1_sda_pb7: i2c1_sda_pb7 {
+				pinmux = < 0x2e4 >; /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:601 */
+				bias-pull-up;       /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:602 */
+				drive-open-drain;   /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:603 */
+				phandle = < 0x5 >;  /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:128 */
+			};
+
+			/* node '/soc/pin-controller@42020000/spi1_miso_pa6' defined in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:1135 */
+			spi1_miso_pa6: spi1_miso_pa6 {
+				pinmux = < 0xc5 >;             /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:1136 */
+				bias-pull-down;                /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:1137 */
+				slew-rate = "very-high-speed"; /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:1138 */
+				phandle = < 0xe >;             /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:137 */
+			};
+
+			/* node '/soc/pin-controller@42020000/spi1_mosi_pa7' defined in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:1202 */
+			spi1_mosi_pa7: spi1_mosi_pa7 {
+				pinmux = < 0xe5 >;             /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:1203 */
+				bias-pull-down;                /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:1204 */
+				slew-rate = "very-high-speed"; /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:1205 */
+				phandle = < 0xf >;             /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:137 */
+			};
+
+			/* node '/soc/pin-controller@42020000/spi1_sck_pa5' defined in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:1299 */
+			spi1_sck_pa5: spi1_sck_pa5 {
+				pinmux = < 0xa5 >;             /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:1300 */
+				bias-pull-down;                /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:1301 */
+				slew-rate = "very-high-speed"; /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:1302 */
+				phandle = < 0xd >;             /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:137 */
+			};
+
+			/* node '/soc/pin-controller@42020000/usart1_tx_pa9' defined in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:2150 */
+			usart1_tx_pa9: usart1_tx_pa9 {
+				pinmux = < 0x127 >; /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:2151 */
+				bias-pull-up;       /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:2152 */
+				phandle = < 0x10 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:97 */
+			};
+
+			/* node '/soc/pin-controller@42020000/usart1_rx_pa10' defined in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:2267 */
+			usart1_rx_pa10: usart1_rx_pa10 {
+				pinmux = < 0x147 >; /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:2268 */
+				phandle = < 0x11 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:97 */
+			};
+
+			/* node '/soc/pin-controller@42020000/usb_dm_pa11' defined in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:2320 */
+			usb_dm_pa11: usb_dm_pa11 {
+				pinmux = < 0x170 >; /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:2321 */
+				phandle = < 0x13 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:104 */
+			};
+
+			/* node '/soc/pin-controller@42020000/usb_dp_pa12' defined in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:2324 */
+			usb_dp_pa12: usb_dp_pa12 {
+				pinmux = < 0x190 >; /* in external\modules\hal\stm32\dts\st\c5\stm32c5(5-6)2v(c-e)tx-pinctrl.dtsi:2325 */
+				phandle = < 0x14 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:104 */
+			};
+		};
+
+		/* node '/soc/rcc@44020c00' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:432 */
+		rcc: rcc@44020c00 {
+			compatible = "st,stm32c5-rcc";   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:433 */
+			clocks-controller;               /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:434 */
+			#clock-cells = < 0x2 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:435 */
+			reg = < 0x44020c00 0x400 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:436 */
+			clocks = < &clk_psis >;          /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:81 */
+			clock-frequency = < 0x8954400 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:82 */
+			ahb-prescaler = < 0x1 >;         /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:83 */
+			apb1-prescaler = < 0x2 >;        /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:84 */
+			apb2-prescaler = < 0x2 >;        /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:85 */
+			apb3-prescaler = < 0x2 >;        /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:86 */
+			st,psi-frequency = < 0x90 >;     /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:87 */
+			st,psi-source = "HSE";           /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:88 */
+			phandle = < 0x2 >;               /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:156 */
+
+			/* node '/soc/rcc@44020c00/reset-controller' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:438 */
+			rctl: reset-controller {
+				compatible = "st,stm32-rcc-rctl"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:439 */
+				#reset-cells = < 0x1 >;           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:440 */
+				phandle = < 0x3 >;                /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:180 */
+			};
+		};
+
+		/* node '/soc/crypto@420c0400' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:444 */
+		hash: crypto@420c0400 {
+			compatible = "st,stm32-hash";   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:445 */
+			reg = < 0x420c0400 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:446 */
+			clocks = < &rcc 0x8c 0x20000 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:447 */
+			resets = < &rctl 0xc91 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:448 */
+			interrupts = < 0x45 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:449 */
+			status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:450 */
+		};
+
+		/* node '/soc/rng@420c0800' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:453 */
+		rng: rng@420c0800 {
+			compatible = "st,stm32-rng";      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:454 */
+			reg = < 0x420c0800 0x400 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:455 */
+			clocks = < &rcc 0x8c 0x40000 >,
+			         < &rcc 0xf 0xff >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:456 */
+			interrupts = < 0x40 0x0 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:458 */
+			nist-config = < 0x8451f00 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:459 */
+			health-test-config = < 0x6684 >;  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:460 */
+			noise-source-control = < 0x1bf >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:461 */
+			status = "okay";                  /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:124 */
+		};
+
+		/* node '/soc/rtc@44007800' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:465 */
+		rtc: rtc@44007800 {
+			compatible = "st,stm32-rtc";     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:466 */
+			reg = < 0x44007800 0x400 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:467 */
+			interrupts = < 0x2 0x0 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:468 */
+			prescaler = < 0x8000 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:470 */
+			alarms-count = < 0x2 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:471 */
+			alrm-exti-line = < 0x11 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:472 */
+			clocks = < &rcc 0xa8 0x200000 >,
+			         < &rcc 0x2 0x12800f0 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:110 */
+			status = "okay";                 /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:112 */
+		};
+
+		/* node '/soc/i2s@40013000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:476 */
+		i2s1: i2s@40013000 {
+			compatible = "st,stm32h7-i2s",
+			             "st,stm32-i2s";        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:477 */
+			#address-cells = < 0x1 >;           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:478 */
+			#size-cells = < 0x0 >;              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:479 */
+			reg = < 0x40013000 0x400 >;         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:480 */
+			interrupts = < 0x30 0x0 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:481 */
+			clocks = < &rcc 0xa4 0x1000 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:482 */
+			dmas = < &lpdma1 0x0 0x5 0x20440 >,
+			       < &lpdma1 0x1 0x4 0x20480 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:483 */
+			dma-names = "tx",
+			            "rx";                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:485 */
+			status = "disabled";                /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:486 */
+		};
+
+		/* node '/soc/i2s@40003800' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:489 */
+		i2s2: i2s@40003800 {
+			compatible = "st,stm32h7-i2s",
+			             "st,stm32-i2s";        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:490 */
+			#address-cells = < 0x1 >;           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:491 */
+			#size-cells = < 0x0 >;              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:492 */
+			reg = < 0x40003800 0x400 >;         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:493 */
+			interrupts = < 0x31 0x0 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:494 */
+			clocks = < &rcc 0x9c 0x4000 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:495 */
+			dmas = < &lpdma1 0x0 0x7 0x20440 >,
+			       < &lpdma1 0x1 0x6 0x20480 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:496 */
+			dma-names = "tx",
+			            "rx";                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:498 */
+			status = "disabled";                /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:499 */
+		};
+
+		/* node '/soc/power@44020800' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:502 */
+		pwr: power@44020800 {
+			compatible = "st,stm32-pwr"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:503 */
+			reg = < 0x44020800 0x400 >;  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:504 */
+
+			/* node '/soc/power@44020800/wakeup-controller' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:506 */
+			wakeup-controller {
+				compatible = "st,stm32-pwr-wkupctrl"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:507 */
+				#address-cells = < 0x1 >;             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:508 */
+				#size-cells = < 0x0 >;                /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:509 */
+				status = "disabled";                  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:510 */
+				st,max-wkup-line-idx = < 0x7 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:512 */
+
+				/* node '/soc/power@44020800/wakeup-controller/wkup@1' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:514 */
+				wkup@1 {
+					reg = < 0x1 >;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:515 */
+					wkup-gpios = < &gpioa 0x0 0x0 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:516 */
+				};
+
+				/* node '/soc/power@44020800/wakeup-controller/wkup@2' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:519 */
+				wkup@2 {
+					reg = < 0x2 >;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:520 */
+					wkup-gpios = < &gpioa 0x2 0x0 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:521 */
+				};
+
+				/* node '/soc/power@44020800/wakeup-controller/wkup@3' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:524 */
+				wkup@3 {
+					reg = < 0x3 >;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:525 */
+					wkup-gpios = < &gpioe 0x6 0x0 >; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:56 */
+				};
+
+				/* node '/soc/power@44020800/wakeup-controller/wkup@4' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:529 */
+				wkup@4 {
+					reg = < 0x4 >;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:530 */
+					wkup-gpios = < &gpioc 0xd 0x0 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:531 */
+				};
+
+				/* node '/soc/power@44020800/wakeup-controller/wkup@5' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:534 */
+				wkup@5 {
+					reg = < 0x5 >;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:535 */
+					wkup-gpios = < &gpiob 0x7 0x0 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:536 */
+				};
+
+				/* node '/soc/power@44020800/wakeup-controller/wkup@6' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:539 */
+				wkup@6 {
+					reg = < 0x6 >;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:540 */
+					wkup-gpios = < &gpioc 0x1 0x0 >; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:60 */
+				};
+
+				/* node '/soc/power@44020800/wakeup-controller/wkup@7' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:544 */
+				wkup@7 {
+					reg = < 0x7 >;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:545 */
+					wkup-gpios = < &gpiod 0x2 0x0 >; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:64 */
+				};
+			};
+		};
+
+		/* node '/soc/spi@40013000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:551 */
+		spi1: spi@40013000 {
+			compatible = "st,stm32h7-spi",
+			             "st,stm32-spi-fifo",
+			             "st,stm32-spi";                                 /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:552 */
+			#address-cells = < 0x1 >;                                    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:553 */
+			#size-cells = < 0x0 >;                                       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:554 */
+			reg = < 0x40013000 0x400 >;                                  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:555 */
+			interrupts = < 0x30 0x0 >;                                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:556 */
+			clocks = < &rcc 0xa4 0x1000 >;                               /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:557 */
+			st,spi-data-width = "full-4-to-32-bit";                      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:558 */
+			fifo-size = < 0x10 >;                                        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:559 */
+			fifo-max-transfer-size = < 0xffff >;                         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:560 */
+			pinctrl-0 = < &spi1_sck_pa5 &spi1_miso_pa6 &spi1_mosi_pa7 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:137 */
+			pinctrl-names = "default";                                   /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:138 */
+			cs-gpios = < &gpioa 0x4 0x11 >;                              /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:139 */
+			status = "disabled";                                         /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:140 */
+		};
+
+		/* node '/soc/spi@40003800' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:564 */
+		spi2: spi@40003800 {
+			compatible = "st,stm32h7-spi",
+			             "st,stm32-spi-fifo",
+			             "st,stm32-spi";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:565 */
+			#address-cells = < 0x1 >;               /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:566 */
+			#size-cells = < 0x0 >;                  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:567 */
+			reg = < 0x40003800 0x400 >;             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:568 */
+			interrupts = < 0x31 0x0 >;              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:569 */
+			clocks = < &rcc 0x9c 0x4000 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:570 */
+			st,spi-data-width = "full-4-to-32-bit"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:571 */
+			fifo-size = < 0x10 >;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:572 */
+			fifo-max-transfer-size = < 0xffff >;    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:573 */
+			status = "disabled";                    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:574 */
+		};
+
+		/* node '/soc/spi@47001400' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:577 */
+		xspi1: spi@47001400 {
+			compatible = "st,stm32-xspi-controller"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:578 */
+			reg = < 0x47001400 0x400 >,
+			      < 0x90000000 0x10000000 >;         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:579 */
+			interrupts = < 0x5b 0x0 >;               /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:580 */
+			clock-names = "xspix",
+			              "xspi-ker";                /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:581 */
+			clocks = < &rcc 0x94 0x100000 >,
+			         < &rcc 0xa 0x12000e0 >;         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:582 */
+			clock-frequency = < 0x2faf080 >;         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:584 */
+			op-mode = "MSPI_OP_MODE_CONTROLLER";     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:585 */
+			#address-cells = < 0x1 >;                /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:586 */
+			#size-cells = < 0x0 >;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:587 */
+			status = "disabled";                     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:588 */
+		};
+
+		/* node '/soc/timers@40012c00' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:591 */
+		timers1: timers@40012c00 {
+			compatible = "st,stm32-timers"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:592 */
+			reg = < 0x40012c00 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:593 */
+			clocks = < &rcc 0xa4 0x800 >,
+			         < &rcc 0xb 0xff >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:594 */
+			resets = < &rctl 0xf8b >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:596 */
+			interrupts = < 0x24 0x0 >,
+			             < 0x25 0x0 >,
+			             < 0x26 0x0 >,
+			             < 0x27 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:597 */
+			interrupt-names = "brk",
+			                  "up",
+			                  "trgcom",
+			                  "cc";         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:598 */
+			status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:599 */
+
+			/* node '/soc/timers@40012c00/counter' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:601 */
+			counter {
+				compatible = "st,stm32-counter"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:602 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:603 */
+			};
+
+			/* node '/soc/timers@40012c00/pwm' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:606 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:607 */
+				status = "disabled";         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:608 */
+				#pwm-cells = < 0x3 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:609 */
+			};
+
+			/* node '/soc/timers@40012c00/qdec' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:612 */
+			qdec {
+				compatible = "st,stm32-qdec";    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:613 */
+				st,input-filter-level = < 0x0 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:614 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:615 */
+			};
+		};
+
+		/* node '/soc/timers@40000000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:619 */
+		timers2: timers@40000000 {
+			compatible = "st,stm32-timers"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:620 */
+			reg = < 0x40000000 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:621 */
+			clocks = < &rcc 0x9c 0x1 >,
+			         < &rcc 0xb 0xff >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:622 */
+			resets = < &rctl 0xe80 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:624 */
+			interrupts = < 0x28 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:625 */
+			interrupt-names = "global";     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:626 */
+			status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:627 */
+
+			/* node '/soc/timers@40000000/counter' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:629 */
+			counter {
+				compatible = "st,stm32-counter"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:630 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:631 */
+			};
+
+			/* node '/soc/timers@40000000/pwm' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:634 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:635 */
+				status = "disabled";         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:636 */
+				#pwm-cells = < 0x3 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:637 */
+			};
+
+			/* node '/soc/timers@40000000/qdec' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:640 */
+			qdec {
+				compatible = "st,stm32-qdec";    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:641 */
+				st,input-filter-level = < 0x0 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:642 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:643 */
+			};
+		};
+
+		/* node '/soc/timers@40001000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:647 */
+		timers6: timers@40001000 {
+			compatible = "st,stm32-timers"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:648 */
+			reg = < 0x40001000 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:649 */
+			clocks = < &rcc 0x9c 0x10 >,
+			         < &rcc 0xb 0xff >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:650 */
+			resets = < &rctl 0xe84 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:652 */
+			interrupts = < 0x2a 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:653 */
+			interrupt-names = "global";     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:654 */
+			status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:655 */
+
+			/* node '/soc/timers@40001000/counter' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:657 */
+			counter {
+				compatible = "st,stm32-counter"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:658 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:659 */
+			};
+		};
+
+		/* node '/soc/timers@40001400' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:663 */
+		timers7: timers@40001400 {
+			compatible = "st,stm32-timers"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:664 */
+			reg = < 0x40001400 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:665 */
+			clocks = < &rcc 0x9c 0x20 >,
+			         < &rcc 0xb 0xff >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:666 */
+			resets = < &rctl 0xe85 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:668 */
+			interrupts = < 0x2b 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:669 */
+			interrupt-names = "global";     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:670 */
+			status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:671 */
+
+			/* node '/soc/timers@40001400/counter' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:673 */
+			counter {
+				compatible = "st,stm32-counter"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:674 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:675 */
+			};
+		};
+
+		/* node '/soc/timers@40013400' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:679 */
+		timers8: timers@40013400 {
+			compatible = "st,stm32-timers"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:680 */
+			reg = < 0x40013400 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:681 */
+			clocks = < &rcc 0xa4 0x2000 >,
+			         < &rcc 0xb 0xff >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:682 */
+			resets = < &rctl 0xf8d >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:684 */
+			interrupts = < 0x48 0x0 >,
+			             < 0x49 0x0 >,
+			             < 0x4a 0x0 >,
+			             < 0x4b 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:685 */
+			interrupt-names = "brk",
+			                  "up",
+			                  "trgcom",
+			                  "cc";         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:686 */
+			status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:687 */
+
+			/* node '/soc/timers@40013400/counter' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:689 */
+			counter {
+				compatible = "st,stm32-counter"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:690 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:691 */
+			};
+
+			/* node '/soc/timers@40013400/pwm' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:694 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:695 */
+				status = "disabled";         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:696 */
+				#pwm-cells = < 0x3 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:697 */
+			};
+
+			/* node '/soc/timers@40013400/qdec' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:700 */
+			qdec {
+				compatible = "st,stm32-qdec";    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:701 */
+				st,input-filter-level = < 0x0 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:702 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:703 */
+			};
+		};
+
+		/* node '/soc/timers@40001800' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:707 */
+		timers12: timers@40001800 {
+			compatible = "st,stm32-timers"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:708 */
+			reg = < 0x40001800 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:709 */
+			clocks = < &rcc 0x9c 0x40 >,
+			         < &rcc 0xb 0xff >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:710 */
+			resets = < &rctl 0xe86 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:712 */
+			interrupts = < 0x3a 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:713 */
+			interrupt-names = "global";     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:714 */
+			status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:715 */
+
+			/* node '/soc/timers@40001800/counter' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:717 */
+			counter {
+				compatible = "st,stm32-counter"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:718 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:719 */
+			};
+
+			/* node '/soc/timers@40001800/pwm' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:722 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:723 */
+				status = "disabled";         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:724 */
+				#pwm-cells = < 0x3 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:725 */
+			};
+		};
+
+		/* node '/soc/timers@40014000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:729 */
+		timers15: timers@40014000 {
+			compatible = "st,stm32-timers"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:730 */
+			reg = < 0x40014000 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:731 */
+			clocks = < &rcc 0xa4 0x10000 >,
+			         < &rcc 0xb 0xff >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:732 */
+			resets = < &rctl 0xf90 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:734 */
+			interrupts = < 0x3b 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:735 */
+			interrupt-names = "global";     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:736 */
+			status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:737 */
+
+			/* node '/soc/timers@40014000/counter' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:739 */
+			counter {
+				compatible = "st,stm32-counter"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:740 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:741 */
+			};
+
+			/* node '/soc/timers@40014000/pwm' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:744 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:745 */
+				status = "disabled";         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:746 */
+				#pwm-cells = < 0x3 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:747 */
+			};
+
+			/* node '/soc/timers@40014000/qdec' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:750 */
+			qdec {
+				compatible = "st,stm32-qdec";    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:751 */
+				st,input-filter-level = < 0x0 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:752 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:753 */
+			};
+		};
+
+		/* node '/soc/serial@40013800' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:757 */
+		usart1: serial@40013800 {
+			compatible = "st,stm32-usart",
+			             "st,stm32-uart";                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:758 */
+			reg = < 0x40013800 0x400 >;                     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:759 */
+			clocks = < &rcc 0xa4 0x4000 >;                  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:760 */
+			resets = < &rctl 0xf8e >;                       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:761 */
+			interrupts = < 0x33 0x0 >;                      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:762 */
+			pinctrl-0 = < &usart1_tx_pa9 &usart1_rx_pa10 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:97 */
+			pinctrl-names = "default";                      /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:98 */
+			current-speed = < 0x1c200 >;                    /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:99 */
+			status = "okay";                                /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:100 */
+		};
+
+		/* node '/soc/serial@40004400' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:766 */
+		usart2: serial@40004400 {
+			compatible = "st,stm32-usart",
+			             "st,stm32-uart";   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:767 */
+			reg = < 0x40004400 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:768 */
+			clocks = < &rcc 0x9c 0x20000 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:769 */
+			resets = < &rctl 0xe91 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:770 */
+			interrupts = < 0x34 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:771 */
+			status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:772 */
+		};
+
+		/* node '/soc/serial@40004800' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:775 */
+		usart3: serial@40004800 {
+			compatible = "st,stm32-usart",
+			             "st,stm32-uart";   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:776 */
+			reg = < 0x40004800 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:777 */
+			clocks = < &rcc 0x9c 0x40000 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:778 */
+			resets = < &rctl 0xe92 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:779 */
+			interrupts = < 0x35 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:780 */
+			status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:781 */
+		};
+
+		/* node '/soc/serial@40004c00' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:784 */
+		uart4: serial@40004c00 {
+			compatible = "st,stm32-uart";   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:785 */
+			reg = < 0x40004c00 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:786 */
+			clocks = < &rcc 0x9c 0x80000 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:787 */
+			resets = < &rctl 0xe93 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:788 */
+			interrupts = < 0x36 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:789 */
+			status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:790 */
+		};
+
+		/* node '/soc/serial@40005000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:793 */
+		uart5: serial@40005000 {
+			compatible = "st,stm32-uart";    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:794 */
+			reg = < 0x40005000 0x400 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:795 */
+			clocks = < &rcc 0x9c 0x100000 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:796 */
+			resets = < &rctl 0xe94 >;        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:797 */
+			interrupts = < 0x37 0x0 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:798 */
+			status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:799 */
+		};
+
+		/* node '/soc/usb@40016000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:802 */
+		usb: zephyr_udc0: usb@40016000 {
+			compatible = "st,stm32-usb";               /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:803 */
+			reg = < 0x40016000 0x400 >;                /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:804 */
+			interrupts = < 0x3e 0x0 >;                 /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:805 */
+			interrupt-names = "usb";                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:806 */
+			num-bidir-endpoints = < 0x8 >;             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:807 */
+			ram-size = < 0x800 >;                      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:808 */
+			maximum-speed = "full-speed";              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:809 */
+			clocks = < &rcc 0xa4 0x1000000 >,
+			         < &rcc 0xf 0xff >;                /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:810 */
+			phys = < &usb_fs_phy >;                    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:812 */
+			pinctrl-0 = < &usb_dm_pa11 &usb_dp_pa12 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:104 */
+			pinctrl-names = "default";                 /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:105 */
+			status = "okay";                           /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:106 */
+		};
+
+		/* node '/soc/watchdog@40002c00' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:816 */
+		wwdg: wwdg1: watchdog@40002c00 {
+			compatible = "st,stm32-window-watchdog"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:817 */
+			reg = < 0x40002c00 0x400 >;              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:818 */
+			clocks = < &rcc 0x9c 0x800 >;            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:819 */
+			interrupts = < 0x0 0x0 >;                /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:820 */
+			status = "disabled";                     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:821 */
+		};
+
+		/* node '/soc/i2c@40005800' defined in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:22 */
+		i2c2: i2c@40005800 {
+			compatible = "st,stm32-i2c-v2";  /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:23 */
+			clock-frequency = < 0x186a0 >;   /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:24 */
+			#address-cells = < 0x1 >;        /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:25 */
+			#size-cells = < 0x0 >;           /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:26 */
+			reg = < 0x40005800 0x400 >;      /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:27 */
+			clocks = < &rcc 0x9c 0x400000 >; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:28 */
+			interrupts = < 0x46 0x0 >,
+			             < 0x47 0x0 >;       /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:29 */
+			interrupt-names = "event",
+			                  "error";       /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:30 */
+			status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:31 */
+		};
+
+		/* node '/soc/i2s@40003c00' defined in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:40 */
+		i2s3: i2s@40003c00 {
+			compatible = "st,stm32h7-i2s",
+			             "st,stm32-i2s";        /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:41 */
+			#address-cells = < 0x1 >;           /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:42 */
+			#size-cells = < 0x0 >;              /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:43 */
+			reg = < 0x40003c00 0x400 >;         /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:44 */
+			interrupts = < 0x32 0x0 >;          /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:45 */
+			clocks = < &rcc 0x9c 0x8000 >;      /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:46 */
+			dmas = < &lpdma1 0x0 0x9 0x20440 >,
+			       < &lpdma1 0x1 0x8 0x20480 >; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:47 */
+			dma-names = "tx",
+			            "rx";                   /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:49 */
+			status = "disabled";                /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:50 */
+		};
+
+		/* node '/soc/spi@40003c00' defined in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:69 */
+		spi3: spi@40003c00 {
+			compatible = "st,stm32h7-spi",
+			             "st,stm32-spi-fifo",
+			             "st,stm32-spi";            /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:70 */
+			#address-cells = < 0x1 >;               /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:71 */
+			#size-cells = < 0x0 >;                  /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:72 */
+			reg = < 0x40003c00 0x400 >;             /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:73 */
+			interrupts = < 0x32 0x0 >;              /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:74 */
+			clocks = < &rcc 0x9c 0x8000 >;          /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:75 */
+			st,spi-data-width = "full-4-to-32-bit"; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:76 */
+			fifo-size = < 0x10 >;                   /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:77 */
+			fifo-max-transfer-size = < 0xffff >;    /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:78 */
+			status = "disabled";                    /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:79 */
+		};
+
+		/* node '/soc/timers@40000c00' defined in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:82 */
+		timers5: timers@40000c00 {
+			compatible = "st,stm32-timers"; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:83 */
+			reg = < 0x40000c00 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:84 */
+			clocks = < &rcc 0x9c 0x8 >,
+			         < &rcc 0xb 0xff >;     /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:85 */
+			resets = < &rctl 0xe83 >;       /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:87 */
+			interrupts = < 0x29 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:88 */
+			interrupt-names = "global";     /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:89 */
+			status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:90 */
+
+			/* node '/soc/timers@40000c00/counter' defined in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:92 */
+			counter {
+				compatible = "st,stm32-counter"; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:93 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:94 */
+			};
+
+			/* node '/soc/timers@40000c00/pwm' defined in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:97 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:98 */
+				status = "disabled";         /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:99 */
+				#pwm-cells = < 0x3 >;        /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:100 */
+			};
+
+			/* node '/soc/timers@40000c00/qdec' defined in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:103 */
+			qdec {
+				compatible = "st,stm32-qdec";    /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:104 */
+				st,input-filter-level = < 0x0 >; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:105 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:106 */
+			};
+		};
+
+		/* node '/soc/timers@40014400' defined in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:110 */
+		timers16: timers@40014400 {
+			compatible = "st,stm32-timers"; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:111 */
+			reg = < 0x40014400 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:112 */
+			clocks = < &rcc 0xa4 0x20000 >,
+			         < &rcc 0xb 0xff >;     /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:113 */
+			resets = < &rctl 0xf91 >;       /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:115 */
+			interrupts = < 0x3c 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:116 */
+			interrupt-names = "global";     /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:117 */
+			status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:118 */
+
+			/* node '/soc/timers@40014400/counter' defined in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:120 */
+			counter {
+				compatible = "st,stm32-counter"; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:121 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:122 */
+			};
+
+			/* node '/soc/timers@40014400/pwm' defined in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:125 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:126 */
+				status = "disabled";         /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:127 */
+				#pwm-cells = < 0x3 >;        /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:128 */
+			};
+		};
+
+		/* node '/soc/timers@40014800' defined in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:132 */
+		timers17: timers@40014800 {
+			compatible = "st,stm32-timers"; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:133 */
+			reg = < 0x40014800 0x400 >;     /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:134 */
+			clocks = < &rcc 0xa4 0x40000 >,
+			         < &rcc 0xb 0xff >;     /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:135 */
+			resets = < &rctl 0xf92 >;       /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:137 */
+			interrupts = < 0x3d 0x0 >;      /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:138 */
+			interrupt-names = "global";     /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:139 */
+			status = "disabled";            /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:140 */
+
+			/* node '/soc/timers@40014800/counter' defined in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:142 */
+			counter {
+				compatible = "st,stm32-counter"; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:143 */
+				status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:144 */
+			};
+
+			/* node '/soc/timers@40014800/pwm' defined in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:147 */
+			pwm {
+				compatible = "st,stm32-pwm"; /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:148 */
+				status = "disabled";         /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:149 */
+				#pwm-cells = < 0x3 >;        /* in external\zephyr\dts\arm\st\c5\stm32c551.dtsi:150 */
+			};
+		};
+
+		/* node '/soc/can@4000a400' defined in external\zephyr\dts\arm\st\c5\stm32c552.dtsi:13 */
+		fdcan1: can@4000a400 {
+			compatible = "st,stm32-fdcan";                         /* in external\zephyr\dts\arm\st\c5\stm32c552.dtsi:14 */
+			reg = < 0x4000a400 0x400 >,
+			      < 0x4000ac00 0x350 >;                            /* in external\zephyr\dts\arm\st\c5\stm32c552.dtsi:15 */
+			reg-names = "m_can",
+			            "message_ram";                             /* in external\zephyr\dts\arm\st\c5\stm32c552.dtsi:16 */
+			interrupts = < 0x22 0x0 >,
+			             < 0x23 0x0 >;                             /* in external\zephyr\dts\arm\st\c5\stm32c552.dtsi:17 */
+			interrupt-names = "int0",
+			                  "int1";                              /* in external\zephyr\dts\arm\st\c5\stm32c552.dtsi:18 */
+			clocks = < &rcc 0xa0 0x200 >;                          /* in external\zephyr\dts\arm\st\c5\stm32c552.dtsi:19 */
+			bosch,mram-cfg = < 0x0 0x1c 0x8 0x3 0x3 0x0 0x3 0x3 >; /* in external\zephyr\dts\arm\st\c5\stm32c552.dtsi:20 */
+			pinctrl-0 = < &fdcan1_rx_pb8 &fdcan1_tx_pb9 >;         /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:144 */
+			pinctrl-names = "default";                             /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:145 */
+			status = "disabled";                                   /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:146 */
+		};
+	};
+
+	/* node '/cpus' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:25 */
+	cpus {
+		#address-cells = < 0x1 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:26 */
+		#size-cells = < 0x0 >;    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:27 */
+
+		/* node '/cpus/cpu@0' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:29 */
+		cpu0: cpu@0 {
+			device_type = "cpu";                  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:30 */
+			compatible = "arm,cortex-m33";        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:31 */
+			reg = < 0x0 >;                        /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:32 */
+			i-cache-line-size = < 0x10 >;         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:33 */
+			#address-cells = < 0x1 >;             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:34 */
+			#size-cells = < 0x1 >;                /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:35 */
+			cpu-power-states = < &stop0 &stop1 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:36 */
+
+			/* node '/cpus/cpu@0/mpu@e000ed90' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:38 */
+			mpu: mpu@e000ed90 {
+				compatible = "arm,armv8m-mpu"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:39 */
+				reg = < 0xe000ed90 0x40 >;     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:40 */
+			};
+		};
+
+		/* node '/cpus/power-states' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:44 */
+		power-states {
+
+			/* node '/cpus/power-states/state0' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:45 */
+			stop0: state0 {
+				compatible = "zephyr,power-state";    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:46 */
+				power-state-name = "suspend-to-idle"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:47 */
+				substate-id = < 0x1 >;                /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:48 */
+				min-residency-us = < 0x64 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:49 */
+				exit-latency-us = < 0xa >;            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:50 */
+				phandle = < 0x17 >;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:36 */
+			};
+
+			/* node '/cpus/power-states/state1' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:53 */
+			stop1: state1 {
+				compatible = "zephyr,power-state";    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:54 */
+				power-state-name = "suspend-to-idle"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:55 */
+				substate-id = < 0x2 >;                /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:56 */
+				min-residency-us = < 0x1f4 >;         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:57 */
+				exit-latency-us = < 0x2b >;           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:58 */
+				phandle = < 0x18 >;                   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:36 */
+			};
+		};
+	};
+
+	/* node '/memory@20000000' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:63 */
+	sram1: memory@20000000 {
+		compatible = "mmio-sram";     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:64 */
+		reg = < 0x20000000 0x20000 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:49 */
+	};
+
+	/* node '/clocks' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:67 */
+	clocks {
+
+		/* node '/clocks/clk-hse' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:68 */
+		clk_hse: clk-hse {
+			#clock-cells = < 0x0 >;            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:69 */
+			compatible = "st,stm32-hse-clock"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:70 */
+			clock-frequency = < 0x7a1200 >;    /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:58 */
+			status = "okay";                   /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:59 */
+		};
+
+		/* node '/clocks/clk-hsidiv3' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:74 */
+		clk_hsidiv3: clk-hsidiv3 {
+			#clock-cells = < 0x0 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:75 */
+			compatible = "fixed-clock";      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:76 */
+			clock-frequency = < 0x2dc6c00 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:77 */
+			status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:78 */
+		};
+
+		/* node '/clocks/clk-hsik' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:81 */
+		clk_hsik: clk-hsik {
+			#clock-cells = < 0x0 >;               /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:82 */
+			compatible = "st,stm32c5-xsik-clock"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:83 */
+			status = "disabled";                  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:84 */
+		};
+
+		/* node '/clocks/clk-hsis' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:87 */
+		clk_hsis: clk-hsis {
+			#clock-cells = < 0x0 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:88 */
+			compatible = "fixed-clock";      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:89 */
+			clock-frequency = < 0x8954400 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:90 */
+			status = "disabled";             /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:91 */
+		};
+
+		/* node '/clocks/clk-lse' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:94 */
+		clk_lse: clk-lse {
+			#clock-cells = < 0x0 >;            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:95 */
+			compatible = "st,stm32-lse-clock"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:96 */
+			clock-frequency = < 0x8000 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:97 */
+			driving-capability = < 0x2 >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:98 */
+			status = "okay";                   /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:63 */
+		};
+
+		/* node '/clocks/clk-lsi' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:102 */
+		clk_lsi: clk-lsi {
+			#clock-cells = < 0x0 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:103 */
+			compatible = "fixed-clock";   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:104 */
+			clock-frequency = < 0x7d00 >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:105 */
+			status = "okay";              /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:67 */
+		};
+
+		/* node '/clocks/clk-psidiv3' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:109 */
+		clk_psidiv3: clk-psidiv3 {
+			#clock-cells = < 0x0 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:110 */
+			compatible = "fixed-clock";      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:111 */
+			clock-frequency = < 0x2dc6c00 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:76 */
+			status = "okay";                 /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:77 */
+		};
+
+		/* node '/clocks/clk-psik' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:115 */
+		clk_psik: clk-psik {
+			#clock-cells = < 0x0 >;               /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:116 */
+			compatible = "st,stm32c5-xsik-clock"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:117 */
+			status = "disabled";                  /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:118 */
+		};
+
+		/* node '/clocks/clk-psis' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:121 */
+		clk_psis: clk-psis {
+			#clock-cells = < 0x0 >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:122 */
+			compatible = "fixed-clock";      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:123 */
+			clock-frequency = < 0x8954400 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:71 */
+			status = "okay";                 /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:72 */
+			phandle = < 0x7 >;               /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:81 */
+		};
+
+		/* node '/clocks/clk48' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:127 */
+		clk48: clk48 {
+			#clock-cells = < 0x0 >;            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:128 */
+			compatible = "st,stm32-clock-mux"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:129 */
+			clocks = < &rcc 0x9 0x13800dc >;   /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:92 */
+			status = "okay";                   /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:93 */
+		};
+	};
+
+	/* node '/mcos' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:135 */
+	mcos {
+
+		/* node '/mcos/mco1' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:136 */
+		mco1: mco1 {
+			compatible = "st,stm32-clock-mco"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:137 */
+			clock-names = "clksel";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:138 */
+			status = "disabled";               /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:139 */
+		};
+
+		/* node '/mcos/mco2' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:142 */
+		mco2: mco2 {
+			compatible = "st,stm32-clock-mco"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:143 */
+			clock-names = "clksel";            /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:144 */
+			status = "disabled";               /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:145 */
+		};
+	};
+
+	/* node '/usb_fs_phy' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:825 */
+	usb_fs_phy: usb_fs_phy {
+		compatible = "usb-nop-xceiv"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:826 */
+		#phy-cells = < 0x0 >;         /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:827 */
+		phandle = < 0x12 >;           /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:812 */
+	};
+
+	/* node '/dietemp' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:830 */
+	die_temp: dietemp {
+		compatible = "st,stm32-temp-cal"; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:831 */
+		nvmem-cells = < &ts_cal1_otp >,
+		              < &ts_cal2_otp >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:832 */
+		nvmem-cell-names = "TS_CAL1",
+		                   "TS_CAL2";     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:833 */
+		ts-cal1-temp = < 0x1e >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:834 */
+		ts-cal2-temp = < 0x8c >;          /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:835 */
+		ts-cal-vrefanalog = < 0xce4 >;    /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:836 */
+		ts-cal-resolution = < 0xc >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:837 */
+		io-channels = < &adc1 0xc >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:838 */
+		status = "disabled";              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:839 */
+	};
+
+	/* node '/vref' defined in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:842 */
+	vref: vref {
+		compatible = "st,stm32-vref";     /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:843 */
+		nvmem-cells = < &vrefint_otp >;   /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:844 */
+		vrefint-cal-mv = < 0xce4 >;       /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:845 */
+		vrefint-cal-resolution = < 0xc >; /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:846 */
+		io-channels = < &adc1 0xd >;      /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:847 */
+		status = "disabled";              /* in external\zephyr\dts\arm\st\c5\stm32c5.dtsi:848 */
+	};
+
+	/* node '/leds' defined in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:28 */
+	leds {
+		compatible = "gpio-leds"; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:29 */
+
+		/* node '/leds/led-0' defined in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:31 */
+		blue_led: led-0 {
+			gpios = < &gpioh 0xf 0x0 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:32 */
+			label = "Blue LED";         /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:33 */
+		};
+	};
+
+	/* node '/buttons' defined in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:37 */
+	buttons {
+		compatible = "gpio-keys"; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:38 */
+
+		/* node '/buttons/button-0' defined in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:40 */
+		user_button: button-0 {
+			gpios = < &gpioc 0xd 0x20 >; /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:41 */
+			zephyr,code = < 0xb >;       /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:42 */
+			label = "USER KEY";          /* in zephyr_boards\boards\rariman\weact_stm32c552vet6\weact_stm32c552vet6.dts:43 */
+		};
+	};
+};

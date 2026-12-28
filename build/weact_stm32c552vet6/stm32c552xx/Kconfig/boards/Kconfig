@@ -1,0 +1,2 @@
+# Load Zephyr board Kconfig descriptions.
+osource "C:/zephyr_ide/zephyr_boards/boards/rariman/weact_stm32c552vet6/Kconfig"
