@@ -15,13 +15,17 @@ LOG_MODULE_REGISTER(main, LOG_LEVEL_INF);
 
 static const struct gpio_dt_spec led = GPIO_DT_SPEC_GET(LED0_NODE, gpios);
 
+void led_work_handler(struct k_work *work)
+{
+	gpio_pin_toggle_dt(&led);
+}
+
+K_WORK_DEFINE(led_work, led_work_handler);
 
 void led_timer_handler(struct k_timer *t)
 {
-	static bool led_is_on;
-
-	gpio_pin_set_dt(&led, (int)led_is_on);
-	led_is_on = !led_is_on;
+	//Since timer is called from ISR context, we need to submit the work to be executed in thread context
+	k_work_submit(&led_work);
 }
 
 K_TIMER_DEFINE(led_timer, led_timer_handler, NULL);

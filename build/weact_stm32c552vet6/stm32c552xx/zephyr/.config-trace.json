@@ -3,7 +3,7 @@
     "CONFIG_BLINKY_TIMER_MS",
     "y",
     "int",
-    "200",
+    "100",
     "assign",
     [
       "C:/zephyr_ide/stm32c552_zephyr_blinky_timer/prj.conf",
